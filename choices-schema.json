@@ -1,7 +1,7 @@
 {
   "definitions": {},
   "$schema": "http://json-schema.org/draft-07/schema#",
-  "$id": "http://example.com/root.json",
+  "$id": "https://raw.githubusercontent.com/wiki/Toparvion/analog/choices-schema.json",
   "type": "object",
   "title": "The Root Schema",
   "required": [
@@ -18,7 +18,6 @@
         "title": "The Items Schema",
         "required": [
           "group",
-          "localPlainLogsBase",
           "plainLogs",
           "compositeLogs"
         ],
@@ -36,7 +35,7 @@
           "localPlainLogsBase": {
             "$id": "#/properties/choices/items/properties/localPlainLogsBase",
             "type": "string",
-            "title": "The Localplainlogsbase Schema",
+            "title": "",
             "default": "",
             "examples": [
               "E:\\Issues\\Testing\\incubator\\analog\\log-samples"
@@ -51,28 +50,35 @@
               "$id": "#/properties/choices/items/properties/plainLogs/items",
               "type": "object",
               "title": "The Items Schema",
+              "default": null,
               "required": [
-                "path",
-                "title"
+                "path"
               ],
               "properties": {
                 "path": {
                   "$id": "#/properties/choices/items/properties/plainLogs/items/properties/path",
                   "type": "string",
-                  "title": "The Path Schema",
+                  "title": "Path to log resource",
+                  "description": "Path can be either a plain file path or URI with custom schema prefix (see examples). For remote node logs the first element after the prefix is node name as specified in nodes config section.",
                   "default": "",
                   "examples": [
-                    "generated\\core.log"
+                    "/etc/myapp/logs/events.log",
+                    "c:/users/me/documents/logs/app/events.log",
+                    "node://my-remote-node/etc/myapp/logs/events.log",
+                    "kubernetes://my-single-pod-858px3-al43",
+                    "k8s://namespace/my-space/pods/my-pod/containers/my-container",
+                    "docker://my-container"
                   ],
                   "pattern": "^(.*)$"
                 },
                 "title": {
                   "$id": "#/properties/choices/items/properties/plainLogs/items/properties/title",
                   "type": "string",
-                  "title": "The Title Schema",
-                  "default": "",
+                  "title": "Log title for displaying in web UI",
+                  "description": "Can contain $f and $g variables which will be replaced with log resource name and the group name accordingly",
+                  "default": "$f - $g",
                   "examples": [
-                    "$f [генерируемый]"
+                    "Log of $f in group $g"
                   ],
                   "pattern": "^(.*)$"
                 }
