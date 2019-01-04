@@ -1,0 +1,159 @@
+{
+  "definitions": {},
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "http://example.com/root.json",
+  "type": "object",
+  "title": "The Root Schema",
+  "required": [
+    "choices"
+  ],
+  "properties": {
+    "choices": {
+      "$id": "#/properties/choices",
+      "type": "array",
+      "title": "The Choices Schema",
+      "items": {
+        "$id": "#/properties/choices/items",
+        "type": "object",
+        "title": "The Items Schema",
+        "required": [
+          "group",
+          "localPlainLogsBase",
+          "plainLogs",
+          "compositeLogs"
+        ],
+        "properties": {
+          "group": {
+            "$id": "#/properties/choices/items/properties/group",
+            "type": "string",
+            "title": "The Group Schema",
+            "default": "",
+            "examples": [
+              "Примеры"
+            ],
+            "pattern": "^(.*)$"
+          },
+          "localPlainLogsBase": {
+            "$id": "#/properties/choices/items/properties/localPlainLogsBase",
+            "type": "string",
+            "title": "The Localplainlogsbase Schema",
+            "default": "",
+            "examples": [
+              "E:\\Issues\\Testing\\incubator\\analog\\log-samples"
+            ],
+            "pattern": "^(.*)$"
+          },
+          "plainLogs": {
+            "$id": "#/properties/choices/items/properties/plainLogs",
+            "type": "array",
+            "title": "The Plainlogs Schema",
+            "items": {
+              "$id": "#/properties/choices/items/properties/plainLogs/items",
+              "type": "object",
+              "title": "The Items Schema",
+              "required": [
+                "path",
+                "title"
+              ],
+              "properties": {
+                "path": {
+                  "$id": "#/properties/choices/items/properties/plainLogs/items/properties/path",
+                  "type": "string",
+                  "title": "The Path Schema",
+                  "default": "",
+                  "examples": [
+                    "generated\\core.log"
+                  ],
+                  "pattern": "^(.*)$"
+                },
+                "title": {
+                  "$id": "#/properties/choices/items/properties/plainLogs/items/properties/title",
+                  "type": "string",
+                  "title": "The Title Schema",
+                  "default": "",
+                  "examples": [
+                    "$f [генерируемый]"
+                  ],
+                  "pattern": "^(.*)$"
+                }
+              }
+            }
+          },
+          "compositeLogs": {
+            "$id": "#/properties/choices/items/properties/compositeLogs",
+            "type": "array",
+            "title": "The Compositelogs Schema",
+            "items": {
+              "$id": "#/properties/choices/items/properties/compositeLogs/items",
+              "type": "object",
+              "title": "The Items Schema",
+              "required": [
+                "title",
+                "uriName",
+                "includes"
+              ],
+              "properties": {
+                "title": {
+                  "$id": "#/properties/choices/items/properties/compositeLogs/items/properties/title",
+                  "type": "string",
+                  "title": "The Title Schema",
+                  "default": "",
+                  "examples": [
+                    "Пробный композит"
+                  ],
+                  "pattern": "^(.*)$"
+                },
+                "uriName": {
+                  "$id": "#/properties/choices/items/properties/compositeLogs/items/properties/uriName",
+                  "type": "string",
+                  "title": "The Uriname Schema",
+                  "default": "",
+                  "examples": [
+                    "test-composite"
+                  ],
+                  "pattern": "^(.*)$"
+                },
+                "includes": {
+                  "$id": "#/properties/choices/items/properties/compositeLogs/items/properties/includes",
+                  "type": "array",
+                  "title": "The Includes Schema",
+                  "items": {
+                    "$id": "#/properties/choices/items/properties/compositeLogs/items/properties/includes/items",
+                    "type": "object",
+                    "title": "The Items Schema",
+                    "required": [
+                      "path",
+                      "timestamp"
+                    ],
+                    "properties": {
+                      "path": {
+                        "$id": "#/properties/choices/items/properties/compositeLogs/items/properties/includes/items/properties/path",
+                        "type": "string",
+                        "title": "The Path Schema",
+                        "default": "",
+                        "examples": [
+                          "k8s://deploy/restorun-test-deployment"
+                        ],
+                        "pattern": "^(.*)$"
+                      },
+                      "timestamp": {
+                        "$id": "#/properties/choices/items/properties/compositeLogs/items/properties/includes/items/properties/timestamp",
+                        "type": "string",
+                        "title": "The Timestamp Schema",
+                        "default": "",
+                        "examples": [
+                          "yyyy-MM-dd HH:mm:ss,SSS"
+                        ],
+                        "pattern": "^(.*)$"
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}
