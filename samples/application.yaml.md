@@ -4,15 +4,14 @@ server:
     address: localhost
 
 nodes:
-  this:
-    name: myselft
+  this:                      # neither host nor serverPort are needed for this node as they are already defined in server.*
+    name: myself
     agentPort: 7801
   others:
     - name: second
       host: second.mycompany.com
-      agentPort: 7802
+      agentPort: 7802        # by default other node's agentPort equals to current 'nodes.this.agentPort'
     - name: third
       host: third.mycompany.com
-      agentPort: 7803
-      serverPort: 8080
+      serverPort: 8080       # by default other node's serverPort equals to current 'server.port'
 ```
