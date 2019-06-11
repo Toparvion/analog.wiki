@@ -1,6 +1,6 @@
 # User Guide
 
-* [Log Access Restriction](/log-access)
+* [Log Access Restriction](log-access)
 
 # Examples
 
