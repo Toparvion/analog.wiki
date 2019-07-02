@@ -1,5 +1,6 @@
 # AnaLog Documentation
 
-This page will contain general information about AnaLog.
+This section is still under development.  
+You can find some helpful links at the right.
 
 **Contributions are welcome!**
