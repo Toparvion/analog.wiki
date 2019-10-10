@@ -1,7 +1,7 @@
 ```yaml
 server:
     port: 8083
-    address: localhost
+    address: localhost       # change it to your server's domain name to make AnaLog accessible from outside
 
 nodes:
   this:                      # neither host nor serverPort are needed for this node as they are already defined in server.*
